@@ -8,6 +8,13 @@ This file is maintained by [release-please](https://github.com/googleapis/releas
 [Conventional Commits](https://www.conventionalcommits.org/) on `main`. Please do not edit it by hand; see
 [CONTRIBUTING.md](CONTRIBUTING.md#commits-and-versions).
 
+## [3.1.1](https://github.com/geninOne/wow-guild-hub/compare/v3.1.0...v3.1.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** Bump the minor-and-patch group with 8 updates ([#35](https://github.com/geninOne/wow-guild-hub/issues/35)) ([d682b61](https://github.com/geninOne/wow-guild-hub/commit/d682b6197a8ced008147b329ae30708d98c3f8ea))
+
 ## [3.1.0](https://github.com/geninOne/wow-guild-hub/compare/v3.0.0...v3.1.0) (2026-11-27)
 
 
