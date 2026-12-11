@@ -8,6 +8,13 @@ This file is maintained by [release-please](https://github.com/googleapis/releas
 [Conventional Commits](https://www.conventionalcommits.org/) on `main`. Please do not edit it by hand; see
 [CONTRIBUTING.md](CONTRIBUTING.md#commits-and-versions).
 
+## [3.1.2](https://github.com/geninOne/wow-guild-hub/compare/v3.1.1...v3.1.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **dungeons:** show raids as open instead of locked ([#38](https://github.com/geninOne/wow-guild-hub/issues/38)) ([7e3a8d5](https://github.com/geninOne/wow-guild-hub/commit/7e3a8d57ba813c3c0ac0692392ef06ed1f2b3bd6))
+
 ## [3.1.1](https://github.com/geninOne/wow-guild-hub/compare/v3.1.0...v3.1.1) (2026-12-11)
 
 
