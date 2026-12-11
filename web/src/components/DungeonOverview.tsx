@@ -24,7 +24,7 @@ const T = {
   },
   durch: { de: (n: string) => `${n} durch`, en: (n: string) => `${n} cleared`, schwaebisch: (n: string) => `${n} durch`, bayrisch: (n: string) => `${n} durch` },
   geschafft: { de: (n: number) => `${n} geschafft`, en: (n: number) => `${n} cleared`, schwaebisch: (n: number) => `${n} gschafft`, bayrisch: (n: number) => `${n} gschafft` },
-  verschlossen: { de: "verschlossen", en: "locked", schwaebisch: "verschlosse", bayrisch: "zuagsperrt" },
+  offen: { de: "offen", en: "open", schwaebisch: "offa", bayrisch: "offn" },
   lieblingsdungeon: { de: "Lieblingsdungeon", en: "Favorite dungeon", schwaebisch: "Lieblingsdungeon", bayrisch: "Lieblingsdungeon" },
   charaktereDurch: {
     de: (n: string) => `${n} Charaktere durch`,
@@ -209,7 +209,7 @@ function AdventureMap({ view, onOpen }: { view: GuildDungeonsView; onOpen(reques
             <Medallion name="Raids" image={view.raids.find((r) => r.image)?.image ?? null} className="dungeon-castle-img" />
             <span className="dungeon-stop-name">Raids</span>
             <span className="dungeon-stop-count small">
-              {view.raids.some((r) => r.completed > 0) ? t(T.geschafft)(view.raids.filter((r) => r.completed > 0).length) : t(T.verschlossen)}
+              {view.raids.some((r) => r.completed > 0) ? t(T.geschafft)(view.raids.filter((r) => r.completed > 0).length) : t(T.offen)}
             </span>
           </a>
         </li>
@@ -287,7 +287,7 @@ function Raid({ raid, characters, onOpen }: { raid: GuildRaidView; characters: n
   const { t, sprache } = useSprache();
   const any = raid.bosses.some((b) => b.defeated > 0);
   return (
-    <li className={`dungeon-raid${any ? "" : " dungeon-raid-locked"}`}>
+    <li className="dungeon-raid">
       {raid.image ? (
         <img className="dungeon-raid-img" src={raid.image} alt="" loading="lazy" />
       ) : (

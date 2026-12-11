@@ -5094,20 +5094,12 @@ img {
   margin: 0;
 }
 
-.dungeon-raid-locked {
-  border-style: dashed;
-}
-
 .dungeon-raid-img {
   display: block;
   width: 100%;
   height: 6.5rem;
   object-fit: cover;
   border-radius: 6px;
-}
-
-.dungeon-raid-locked .dungeon-raid-img {
-  filter: grayscale(0.7) brightness(0.55);
 }
 
 .dungeon-raid-name {
