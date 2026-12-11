@@ -8,49 +8,49 @@ import { GuildFilter } from "../components/GuildFilter";
 import { useApi } from "../lib/api";
 import { formatDateTime } from "../lib/format";
 import { filterMembers, parseRankValue, rankGroups, sortMembers, type SortKey } from "../lib/members";
-import { useSprache, type Fassungen } from "../lib/sprache";
+import { useLanguage, type Translations } from "../lib/language";
 import { factionName } from "../lib/wow";
 
-/** Platzhalter für fehlende Werte; in den Dialekten wie auf Deutsch, damit die Tabelle ruhig bleibt. */
-const NA: Fassungen = { de: "k. A.", en: "n/a" };
+/** Placeholder for missing values; in the dialects the same as in German, so the table stays calm. */
+const NA: Translations = { de: "k. A.", en: "n/a" };
 
 const T = {
-  titel: { de: "Gildenübersicht", en: "Guild Overview", schwaebisch: "Gildenübersicht", bayrisch: "Gildnübersicht" },
-  mitglieder: {
+  title: { de: "Gildenübersicht", en: "Guild Overview", schwaebisch: "Gildenübersicht", bayrisch: "Gildnübersicht" },
+  members: {
     de: (n: number) => `${n} Mitglieder`,
     en: (n: number) => `${n} members`,
     schwaebisch: (n: number) => `${n} Mitglieder`,
     bayrisch: (n: number) => `${n} Mitglieder`,
   },
-  stand: { de: "Stand", en: "As of", schwaebisch: "Stand", bayrisch: "Stand" },
-  nameSuchen: { de: "Name suchen", en: "Search name", schwaebisch: "Name sucha", bayrisch: "Nam suachn" },
-  klasse: { de: "Klasse", en: "Class", schwaebisch: "Klasse", bayrisch: "Klass" },
-  alleKlassen: { de: "Alle Klassen", en: "All classes", schwaebisch: "Älle Klassa", bayrisch: "Olle Klassn" },
-  rang: { de: "Rang", en: "Rank", schwaebisch: "Rang", bayrisch: "Rang" },
-  alleRaenge: { de: "Alle Ränge", en: "All ranks", schwaebisch: "Älle Räng", bayrisch: "Olle Räng" },
-  ehemaligeAnzeigen: { de: "Ehemalige anzeigen", en: "Show former members", schwaebisch: "Ehemalige zoiga", bayrisch: "Ehemalige ozoagn" },
-  ehemalig: { de: "ehemalig", en: "former", schwaebisch: "ehemalig", bayrisch: "ehemalig" },
-  ohneProfil: {
+  asOf: { de: "Stand", en: "As of", schwaebisch: "Stand", bayrisch: "Stand" },
+  searchName: { de: "Name suchen", en: "Search name", schwaebisch: "Name sucha", bayrisch: "Nam suachn" },
+  class: { de: "Klasse", en: "Class", schwaebisch: "Klasse", bayrisch: "Klass" },
+  allClasses: { de: "Alle Klassen", en: "All classes", schwaebisch: "Älle Klassa", bayrisch: "Olle Klassn" },
+  rank: { de: "Rang", en: "Rank", schwaebisch: "Rang", bayrisch: "Rang" },
+  allRanks: { de: "Alle Ränge", en: "All ranks", schwaebisch: "Älle Räng", bayrisch: "Olle Räng" },
+  showFormer: { de: "Ehemalige anzeigen", en: "Show former members", schwaebisch: "Ehemalige zoiga", bayrisch: "Ehemalige ozoagn" },
+  former: { de: "ehemalig", en: "former", schwaebisch: "ehemalig", bayrisch: "ehemalig" },
+  noProfile: {
     de: "Details erst ab Level 10",
     en: "Details from level 10",
     schwaebisch: "Details erscht ab Level 10",
     bayrisch: "Details erst ab Level 10",
   },
-  keineMitglieder: {
+  noMembers: {
     de: "Keine Mitglieder gefunden.",
     en: "No members found.",
     schwaebisch: "Koine Mitglieder gfonda.",
     bayrisch: "Koane Mitglieder gfundn.",
   },
-} satisfies Record<string, Fassungen | Fassungen<(n: number) => string>>;
+} satisfies Record<string, Translations | Translations<(n: number) => string>>;
 
-/** Fraktionsnamen; Deutsch und Dialekte über factionName, Englisch wie im Spielclient. */
-const FRAKTION: Fassungen<(faction: string) => string> = {
+/** Faction names; German and dialects via factionName, English as in the game client. */
+const FACTION: Translations<(faction: string) => string> = {
   de: factionName,
   en: (faction) => (faction === "HORDE" ? "Horde" : faction === "ALLIANCE" ? "Alliance" : faction),
 };
 
-const COLUMNS: { key: SortKey; label: Fassungen; numeric: boolean }[] = [
+const COLUMNS: { key: SortKey; label: Translations; numeric: boolean }[] = [
   { key: "name", label: { de: "Name", en: "Name", schwaebisch: "Name", bayrisch: "Nam" }, numeric: false },
   { key: "guildName", label: { de: "Gilde", en: "Guild", schwaebisch: "Gilde", bayrisch: "Gilde" }, numeric: false },
   { key: "className", label: { de: "Klasse", en: "Class", schwaebisch: "Klasse", bayrisch: "Klass" }, numeric: false },
@@ -65,7 +65,7 @@ const COLUMNS: { key: SortKey; label: Fassungen; numeric: boolean }[] = [
 ];
 
 function GuildContent({ guild }: { guild: GuildView }) {
-  const { t } = useSprache();
+  const { t } = useLanguage();
   const [text, setText] = useState("");
   const [classId, setClassId] = useState<number | null>(null);
   const [rankValue, setRankValue] = useState("");
@@ -74,7 +74,7 @@ function GuildContent({ guild }: { guild: GuildView }) {
   const [sort, setSort] = useState<{ key: SortKey; dir: "asc" | "desc" }>({ key: "level", dir: "desc" });
 
   const rankChoices = useMemo(() => rankGroups(guild.ranks, guild.guilds, guildSlug), [guild.ranks, guild.guilds, guildSlug]);
-  // Gilde gewechselt und der Rang gibt es dort nicht mehr: Filter fällt auf "Alle Ränge" zurück.
+  // Guild switched and the rank no longer exists there: the filter falls back to all ranks.
   const activeRankValue = rankChoices.some((g) => g.options.some((o) => o.value === rankValue)) ? rankValue : "";
   const { rank, rankGuildSlug } = parseRankValue(activeRankValue);
   const rows = useMemo(
@@ -96,14 +96,14 @@ function GuildContent({ guild }: { guild: GuildView }) {
               <strong className="guild-head-name">{g.name}</strong>
               <span className="muted small">
                 {" "}
-                {t(FRAKTION)(g.faction)} · {t(T.mitglieder)(g.memberCount)}
+                {t(FACTION)(g.faction)} · {t(T.members)(g.memberCount)}
               </span>
             </span>
           </span>
         ))}
       </div>
       <p className="page-subtitle muted">
-        {guild.rulesetName} · {t(T.stand)}: {formatDateTime(guild.fetchedAt)}
+        {guild.rulesetName} · {t(T.asOf)}: {formatDateTime(guild.fetchedAt)}
       </p>
 
       <GuildFilter guilds={guild.guilds} value={guildSlug} onChange={setGuildSlug} />
@@ -113,18 +113,18 @@ function GuildContent({ guild }: { guild: GuildView }) {
           <input
             type="search"
             className="filter-input"
-            placeholder={t(T.nameSuchen)}
-            aria-label={t(T.nameSuchen)}
+            placeholder={t(T.searchName)}
+            aria-label={t(T.searchName)}
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
           <select
             className="filter-input"
-            aria-label={t(T.klasse)}
+            aria-label={t(T.class)}
             value={classId ?? ""}
             onChange={(e) => setClassId(e.target.value === "" ? null : Number(e.target.value))}
           >
-            <option value="">{t(T.alleKlassen)}</option>
+            <option value="">{t(T.allClasses)}</option>
             {guild.classes.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
@@ -133,11 +133,11 @@ function GuildContent({ guild }: { guild: GuildView }) {
           </select>
           <select
             className="filter-input"
-            aria-label={t(T.rang)}
+            aria-label={t(T.rank)}
             value={activeRankValue}
             onChange={(e) => setRankValue(e.target.value)}
           >
-            <option value="">{t(T.alleRaenge)}</option>
+            <option value="">{t(T.allRanks)}</option>
             {rankChoices.map((g) =>
               g.label === null ? (
                 g.options.map((o) => (
@@ -158,7 +158,7 @@ function GuildContent({ guild }: { guild: GuildView }) {
           </select>
           <label className="toggle">
             <input type="checkbox" checked={showFormer} onChange={(e) => setShowFormer(e.target.checked)} />
-            {t(T.ehemaligeAnzeigen)}
+            {t(T.showFormer)}
           </label>
         </div>
         <div className="table-wrap">
@@ -188,12 +188,12 @@ function GuildContent({ guild }: { guild: GuildView }) {
                   <td>
                     <Link to={`/charakter/${m.slug}`}>{m.surname ? `${m.name} ${m.surname}` : m.name}</Link>
                     {!m.hasProfile && (
-                      <span className="hint" title={t(T.ohneProfil)} aria-label={t(T.ohneProfil)}>
+                      <span className="hint" title={t(T.noProfile)} aria-label={t(T.noProfile)}>
                         {" "}
                         ⓘ
                       </span>
                     )}
-                    {m.former && <span className="badge badge-muted former-badge">{t(T.ehemalig)}</span>}
+                    {m.former && <span className="badge badge-muted former-badge">{t(T.former)}</span>}
                   </td>
                   <td>
                     <span className="guild-cell">
@@ -213,7 +213,7 @@ function GuildContent({ guild }: { guild: GuildView }) {
               {rows.length === 0 && (
                 <tr>
                   <td colSpan={COLUMNS.length} className="muted">
-                    {t(T.keineMitglieder)}
+                    {t(T.noMembers)}
                   </td>
                 </tr>
               )}
@@ -226,12 +226,12 @@ function GuildContent({ guild }: { guild: GuildView }) {
 }
 
 export function GuildPage() {
-  const { t } = useSprache();
+  const { t } = useLanguage();
   const { data, error, loading } = useApi<GuildView>("/api/guild");
   return (
     <section className="page">
       <header className="page-header">
-        <h1 className="page-title">{t(T.titel)}</h1>
+        <h1 className="page-title">{t(T.title)}</h1>
       </header>
       <DataState loading={loading} error={error}>
         {data && <GuildContent guild={data} />}

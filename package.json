@@ -1,6 +1,6 @@
 {
   "name": "wow-guild-hub",
-  "version": "2.1.4",
+  "version": "3.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,36 +14,44 @@
     "collect:guild": "node scripts/trigger.mjs collect-guild",
     "collect:static": "node scripts/trigger.mjs collect-static",
     "collect:weekly": "node scripts/trigger.mjs collect-weekly",
-    "daten:beispiel": "node scripts/beispieldaten.mjs",
-    "zeitung:neu": "node scripts/zeitung-neu.mjs",
-    "zeitung:ki-test": "node scripts/ki-test.mjs",
-    "daten:uebernahme": "node scripts/blobs-uebernahme.mjs",
-    "netlify:umgebung": "node scripts/netlify-umgebung.mjs",
-    "daten:uebernahme:live": "node scripts/daten-uebernahme-live.mjs",
-    "statistik:erkunden": "node scripts/statistik-erkunden.mjs",
-    "lint": "oxlint --deny-warnings ."
+    "data:sample": "node scripts/sample-data.mjs",
+    "data:import": "node scripts/blobs-import.mjs",
+    "data:import:live": "node scripts/import-live-data.mjs",
+    "newspaper:regenerate": "node scripts/newspaper-regenerate.mjs",
+    "newspaper:ai-test": "node scripts/ai-test.mjs",
+    "netlify:env": "node scripts/netlify-env.mjs",
+    "stats:explore": "node scripts/explore-statistics.mjs",
+    "lint": "oxlint --deny-warnings .",
+    "check:english": "node scripts/check-english.mjs",
+    "daten:beispiel": "npm run data:sample --",
+    "daten:uebernahme": "npm run data:import --",
+    "daten:uebernahme:live": "npm run data:import:live --",
+    "zeitung:neu": "npm run newspaper:regenerate --",
+    "zeitung:ki-test": "npm run newspaper:ai-test --",
+    "netlify:umgebung": "npm run netlify:env --",
+    "statistik:erkunden": "npm run stats:explore --"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.12.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "@fontsource/alegreya-sans": "^5.3.0",
     "@fontsource/cinzel": "^5.3.0",
     "@fontsource/cinzel-decorative": "^5.3.0",
-    "@netlify/blobs": "^11.1.9",
-    "@netlify/functions": "^6.1.1",
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^8.5.2"
+    "react-router": "^8.5.3"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.0.1",
-    "oxlint": "^1.95.0",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }

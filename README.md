@@ -18,11 +18,11 @@ All screenshots show a made-up demo guild with sample data.
 
 | Guild overview | Character page |
 |---|---|
-| ![Guild overview: member list with class, level, item level, main spec and rank, with search and filters](docs/bilder/gilde.webp) | ![Character page: equipment with item icons and item levels, title badges and tabs for talents, professions, dungeons and reputation](docs/bilder/charakter.webp) |
+| ![Guild overview: member list with class, level, item level, main spec and rank, with search and filters](docs/images/guild.webp) | ![Character page: equipment with item icons and item levels, title badges and tabs for talents, professions, dungeons and reputation](docs/images/character.webp) |
 | **Statistics** | **Titles of the week** |
-| ![Statistics: class distribution, race pie chart and level distribution of the guild](docs/bilder/statistik.webp) | ![Titles of the week: twelve fun titles such as Night Owl and Early Bird with winners, and the hall of fame of previous weeks](docs/bilder/titel.webp) |
+| ![Statistics: class distribution, race pie chart and level distribution of the guild](docs/images/stats.webp) | ![Titles of the week: twelve fun titles such as Night Owl and Early Bird with winners, and the hall of fame of previous weeks](docs/images/titles.webp) |
 | **Weekly newspaper** | **On the phone** |
-| ![Weekly newspaper Guild Gazette: headline, the week in numbers, rising stars and gossip](docs/bilder/zeitung.webp) | <img src="docs/bilder/handy-zeitung.webp" alt="The weekly newspaper at phone width" width="260"> |
+| ![Weekly newspaper Guild Gazette: headline, the week in numbers, rising stars and gossip](docs/images/newspaper.webp) | <img src="docs/images/phone-newspaper.webp" alt="The weekly newspaper at phone width" width="260"> |
 
 ## Features
 
@@ -86,7 +86,7 @@ is in [.env.example](.env.example). The most important ones:
 |---|---|
 | Required | `BNET_CLIENT_ID`, `BNET_CLIENT_SECRET`, `GUILD_SLUGS` |
 | Game and API | `WOW_VERSION`, `BNET_REGION`, `BNET_LOCALE` |
-| Guild | `GUILD_RANKS` (rank names as JSON), `TITLE_OPT_OUTS` |
+| Guild | `GUILD_RANKS` (rank names as JSON), `TWINK_RANKS`, `TITLE_OPT_OUTS` |
 | Appearance | `WEBSITE_NAME`, `WEBSITE_DESCRIPTION`, `WEBSITE_TAGLINE`, `WEBSITE_LOGO`, `WEBSITE_FAVICON`, `WEBSITE_OG_IMAGE`, `WEBSITE_COLORS` |
 | Languages | `WEBSITE_LANGUAGES` (`de,en` or with `schwaebisch`, `bayrisch`), `WEBSITE_NEWSPAPER` |
 | Legal | `WEBSITE_IMPRINT_NAME`, `WEBSITE_IMPRINT_ADDRESS`, `WEBSITE_IMPRINT_EMAIL` |
@@ -102,6 +102,10 @@ Notes:
   have to write and check yourself. Your own legal texts are best added as a module (`impressumSeite`,
   `datenschutzSeite`, see [docs/extensions.md](docs/extensions.md)), so they stay untouched when you update.
   Anyone running such a site in Germany needs both. This is not legal advice.
+- `TWINK_RANKS` lists twink ranks by their name from `GUILD_RANKS`, comma-separated (e.g. `Twink,Twink GL`).
+  WoW Forever reports account-wide achievements (class, professions, dungeon explorer) as completed on every
+  character of the account. They then count only for characters without a twink rank. Without the variable they
+  count everywhere.
 - Netlify passes only about 4 KB of environment variables to the functions in total. Keep `GUILD_RANKS` short.
 - The weekly newspaper is written by Claude when `NEWSPAPER_AI_URL` and `NEWSPAPER_AI_KEY` point to an
   Anthropic-compatible gateway. Without both, the sentence templates write it, free of charge.
@@ -142,10 +146,10 @@ docker compose up -d --build --renew-anon-volumes
 ```
 
 To try things out without a long wait, a script fills the local store with made-up activity (the pages then
-show a red notice); `-- --entfernen` removes it all again:
+show a red notice); `-- --remove` removes it all again:
 
 ```bash
-docker compose exec app npm run daten:beispiel
+docker compose exec app npm run data:sample
 ```
 
 Only the interface with hot reload (without `/api`) at http://127.0.0.1:5173:
@@ -158,6 +162,10 @@ Check like the GitHub Action does:
 
 ```bash
 npm run lint
+```
+
+```bash
+npm run check:english -- --all --strict
 ```
 
 ```bash

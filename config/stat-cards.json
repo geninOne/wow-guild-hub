@@ -1,0 +1,1321 @@
+{
+  "_note": "Cards of the guild statistics on /statistik/gilde, in display order. Per card: form (grabsteinfeld, piktogramm, waage, wusstest-du, podium, fraktionsduell, torte, zahl, flaeschle, fahrplan, ekg, stall, schredder, verband), title, blurb, width (1 to 3 columns, default 1) and statistics, the statistic IDs from config/statistics.json. Only counters (gain in the period) and current values are allowed. For grabsteinfeld the first statistic is the sum, the others get one gravestone each. Under texts, per statistic ID optionally short (label in the chart), unit [singular, plural], honor (award for first place), conversion (per, unit, sentence) for the wusstest-du and verband cards, and classId (class ID for the color, e.g. in the ekg). On the zahl card a second statistic yields the sentence \"Jede n. Quest\"; on the stall the first statistic counts how many characters have a mount. Every text may be a string (applies to all languages) or an object with de and optionally en, schwaebisch and bayrisch (missing languages fall back to de); unit likewise as a pair or one pair per language. Standard German without dialect.",
+  "cards": [
+    {
+      "slug": "tode",
+      "form": "grabsteinfeld",
+      "title": {
+        "de": "Wer hat am häufigsten ins Gras gebissen?",
+        "en": "Who bit the dust most often?",
+        "schwaebisch": "Wer hat am öftesten ins Gras bissa?",
+        "bayrisch": "Wer hod am öftan ins Gras bissn?"
+      },
+      "blurb": {
+        "de": "Sterben gehört dazu. Manche übertreiben es eben ein wenig.",
+        "en": "Dying is part of the game. Some just overdo it a little.",
+        "schwaebisch": "Sterbe ghört dazu. Manche übertreibet's halt a bissle.",
+        "bayrisch": "Sterbn ghört dazua. Manche übertreibn's hoid a bisserl."
+      },
+      "statistics": [
+        60,
+        321,
+        1501,
+        114,
+        112,
+        115,
+        113
+      ],
+      "width": 3
+    },
+    {
+      "slug": "fische",
+      "form": "piktogramm",
+      "title": {
+        "de": "Petri Heil!",
+        "en": "Tight lines!",
+        "schwaebisch": "Petri Heil!",
+        "bayrisch": "Petri Heil!"
+      },
+      "blurb": {
+        "de": "Hier wird nicht gefischt, hier wird geerntet.",
+        "en": "We don't fish here, we harvest.",
+        "schwaebisch": "Hier wird net gfischt, hier wird gerntet.",
+        "bayrisch": "Do wird ned gfischt, do wird gerntet."
+      },
+      "statistics": [
+        1518
+      ]
+    },
+    {
+      "slug": "duelle",
+      "form": "waage",
+      "title": {
+        "de": "Mittagsduell vor dem Gasthaus",
+        "en": "High-noon duel outside the inn",
+        "schwaebisch": "Mittagsduell vorm Gasthaus",
+        "bayrisch": "Mittagsduell vorm Wirtshaus"
+      },
+      "blurb": {
+        "de": "Mutig verloren ist auch gewonnen.",
+        "en": "A brave loss is still a win.",
+        "schwaebisch": "Mutig verlore isch au gwonne.",
+        "bayrisch": "Mutig valorn is aa gwunna."
+      },
+      "statistics": [
+        319,
+        320
+      ]
+    },
+    {
+      "slug": "vesper",
+      "form": "wusstest-du",
+      "title": {
+        "de": "Wusstest du?",
+        "en": "Did you know?",
+        "schwaebisch": "Hosch gwusst?",
+        "bayrisch": "Hosd des gwusst?"
+      },
+      "blurb": {
+        "de": "Durst ist schlimmer als Heimweh.",
+        "en": "Thirst is worse than homesickness.",
+        "schwaebisch": "Durscht isch schlimmer als Hoimweh.",
+        "bayrisch": "Duascht is schlimmer ois Hoamweh."
+      },
+      "statistics": [
+        346,
+        347
+      ]
+    },
+    {
+      "slug": "kleintiere",
+      "form": "podium",
+      "title": {
+        "de": "Kein Häschen ist sicher",
+        "en": "No bunny is safe",
+        "schwaebisch": "Koi Häsle isch sicher",
+        "bayrisch": "Koa Haserl is sicher"
+      },
+      "blurb": {
+        "de": "Hasen, Frösche, Eichhörnchen: Hier wird nicht lange gefackelt.",
+        "en": "Rabbits, frogs, squirrels: nobody hesitates here.",
+        "schwaebisch": "Hasen, Frösche, Eichhörnle: Hier wird net lang gfackelt.",
+        "bayrisch": "Hasn, Fröschl, Oachkatzl: Do wird ned lang gfackelt."
+      },
+      "statistics": [
+        108
+      ]
+    },
+    {
+      "slug": "emotes",
+      "form": "fraktionsduell",
+      "title": {
+        "de": "Wir reden, wir winken, wir jubeln",
+        "en": "We talk, we wave, we cheer",
+        "schwaebisch": "Mir schwätzet, mir winket, mir jubelet",
+        "bayrisch": "Mia redn, mia winkn, mia jubeln"
+      },
+      "blurb": {
+        "de": "Wer ist freundlicher, die Horde oder die Allianz?",
+        "en": "Who is friendlier, the Horde or the Alliance?",
+        "schwaebisch": "Wer isch freundlicher, d'Horde oder d'Allianz?",
+        "bayrisch": "Wer is freindlicher, d'Horde oder d'Allianz?"
+      },
+      "statistics": [
+        1065,
+        1045,
+        1066,
+        1042,
+        1067,
+        1047
+      ],
+      "width": 2
+    },
+    {
+      "slug": "wuerfel",
+      "form": "torte",
+      "title": {
+        "de": "Gier ist auch eine Haltung",
+        "en": "Greed is a lifestyle too",
+        "schwaebisch": "Gier isch au a Haltung",
+        "bayrisch": "Gier is aa a Haltung"
+      },
+      "blurb": {
+        "de": "Bedarf! Bedarf! Bedarf! Oder eben doch Gier.",
+        "en": "Need! Need! Need! Or Greed after all.",
+        "schwaebisch": "Bedarf! Bedarf! Bedarf! Oder halt doch Gier.",
+        "bayrisch": "Bedarf! Bedarf! Bedarf! Oder hoid doch Gier."
+      },
+      "statistics": [
+        1043,
+        1044
+      ]
+    },
+    {
+      "slug": "ausreden",
+      "form": "zahl",
+      "title": {
+        "de": "Ach, das mache ich morgen",
+        "en": "Eh, I'll do it tomorrow",
+        "schwaebisch": "Ach, des mach i morge",
+        "bayrisch": "Ach, des mach i morgn"
+      },
+      "blurb": {
+        "de": "Quest angenommen, Quest vergessen, Quest abgebrochen.",
+        "en": "Quest accepted, quest forgotten, quest abandoned.",
+        "schwaebisch": "Quest angnomme, Quest vergesse, Quest abbroche.",
+        "bayrisch": "Quest ognomma, Quest vagessn, Quest obbrocha."
+      },
+      "statistics": [
+        94,
+        98
+      ]
+    },
+    {
+      "slug": "flaeschle",
+      "form": "flaeschle",
+      "title": {
+        "de": "Rotes oder blaues Fläschchen?",
+        "en": "Red or blue potion?",
+        "schwaebisch": "Rotes oder blaues Fläschle?",
+        "bayrisch": "Rots oder blaus Flascherl?"
+      },
+      "blurb": {
+        "de": "Schnell noch einen Trank, dann geht es weiter.",
+        "en": "One more quick potion, then onward.",
+        "schwaebisch": "Schnell no en Trank, dann goht's weiter.",
+        "bayrisch": "Schnell no an Trank, nacha geht's weida."
+      },
+      "statistics": [
+        345,
+        922
+      ]
+    },
+    {
+      "slug": "notarzt",
+      "form": "ekg",
+      "title": {
+        "de": "Notaufnahme Azeroth",
+        "en": "Azeroth Emergency Room",
+        "schwaebisch": "Notaufnahme Azeroth",
+        "bayrisch": "Notaufnahme Azeroth"
+      },
+      "blurb": {
+        "de": "Wer holt die Toten wieder zurück? Piep. Piep. Piiiep.",
+        "en": "Who brings the dead back? Beep. Beep. Beeeep.",
+        "schwaebisch": "Wer holt die Toten wieder zruck? Piep. Piep. Piiiep.",
+        "bayrisch": "Wer hoid de Totn wieda zruck? Piep. Piep. Piiiep."
+      },
+      "width": 2,
+      "statistics": [
+        800,
+        799,
+        796,
+        801,
+        798
+      ]
+    },
+    {
+      "slug": "stall",
+      "form": "stall",
+      "title": {
+        "de": "Wer läuft noch zu Fuß?",
+        "en": "Who's still walking?",
+        "schwaebisch": "Wer lauft no z'Fuß?",
+        "bayrisch": "Wer geht no z'Fuaß?"
+      },
+      "blurb": {
+        "de": "Ein Pferd ist teuer, Schuhsohlen sind billig.",
+        "en": "A horse is expensive, shoe leather is cheap.",
+        "schwaebisch": "A Gaul isch teuer, Schuhsohle billig.",
+        "bayrisch": "A Gaul is teia, Schuasoin san billig."
+      },
+      "statistics": [
+        339,
+        338,
+        341
+      ]
+    },
+    {
+      "slug": "schredder",
+      "form": "schredder",
+      "title": {
+        "de": "Kaputtgezaubert",
+        "en": "Disenchanted to Dust",
+        "schwaebisch": "Kaputtgezaubert",
+        "bayrisch": "Hinzaubert"
+      },
+      "blurb": {
+        "de": "Was nicht passt, wird zu Staub verzaubert.",
+        "en": "If it doesn't fit, it turns to dust.",
+        "schwaebisch": "Was net passt, wird zu Staub verzaubert.",
+        "bayrisch": "Wos ned passt, wird zu Staub vazaubert."
+      },
+      "statistics": [
+        181,
+        183
+      ]
+    },
+    {
+      "slug": "verband",
+      "form": "verband",
+      "title": {
+        "de": "Verbandsrolle",
+        "en": "Roll of Bandages",
+        "schwaebisch": "Verbandsroll",
+        "bayrisch": "Verbandsrolln"
+      },
+      "blurb": {
+        "de": "Pflaster drauf, weiter geht es.",
+        "en": "Slap a bandage on and keep going.",
+        "schwaebisch": "Pflaster drauf, weiter goht's.",
+        "bayrisch": "Pflaster drauf, weida geht's."
+      },
+      "width": 2,
+      "statistics": [
+        344,
+        812
+      ]
+    },
+    {
+      "slug": "lagerfeuer",
+      "form": "piktogramm",
+      "title": {
+        "de": "Lagerfeuerromantik",
+        "en": "Campfire Romance",
+        "schwaebisch": "Lagerfeuerromantik",
+        "bayrisch": "Lagerfeuerromantik"
+      },
+      "blurb": {
+        "de": "Füße hoch, Feuer an, kurz verschnaufen.",
+        "en": "Feet up, fire lit, catch your breath.",
+        "schwaebisch": "Füß hoch, Feuer an, a bissle verschnaufe.",
+        "bayrisch": "Haxn hoch, Feia o, a bisserl schnaufn."
+      },
+      "statistics": [
+        64222
+      ]
+    },
+    {
+      "slug": "unterwegs",
+      "form": "fahrplan",
+      "title": {
+        "de": "Wer viel reist, kann viel erzählen",
+        "en": "Travel far, tell tales",
+        "schwaebisch": "Wer viel reist, kann viel verzähle",
+        "bayrisch": "Wer vui reist, ko vui dazähln"
+      },
+      "blurb": {
+        "de": "Heimweh? Ruhestein! Fernweh? Greif!",
+        "en": "Homesick? Hearthstone! Wanderlust? Gryphon!",
+        "schwaebisch": "Hoimweh? Ruhestein! Fernweh? Greif!",
+        "bayrisch": "Hoamweh? Ruhestoa! Fernweh? Greif!"
+      },
+      "statistics": [
+        349,
+        353,
+        350,
+        2277
+      ],
+      "width": 2
+    }
+  ],
+  "texts": {
+    "60": {
+      "short": {
+        "de": "Tode",
+        "en": "Deaths"
+      },
+      "unit": {
+        "de": [
+          "Tod",
+          "Tode"
+        ],
+        "en": [
+          "death",
+          "deaths"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Grabstein",
+        "en": "Golden Gravestone",
+        "schwaebisch": "Goldener Grabstoi",
+        "bayrisch": "Goldener Grabstoa"
+      }
+    },
+    "321": {
+      "short": {
+        "de": "Dungeon und Raid",
+        "en": "Dungeons and raids"
+      },
+      "unit": {
+        "de": [
+          "Tod",
+          "Tode"
+        ],
+        "en": [
+          "death",
+          "deaths"
+        ]
+      }
+    },
+    "1501": {
+      "short": {
+        "de": "Andere Spieler",
+        "en": "Other players"
+      },
+      "unit": {
+        "de": [
+          "Tod",
+          "Tode"
+        ],
+        "en": [
+          "death",
+          "deaths"
+        ]
+      }
+    },
+    "114": {
+      "short": {
+        "de": "Stürze",
+        "en": "Falls",
+        "schwaebisch": "Stürz",
+        "bayrisch": "Stürz"
+      },
+      "unit": {
+        "de": [
+          "Sturz",
+          "Stürze"
+        ],
+        "en": [
+          "fall",
+          "falls"
+        ]
+      },
+      "honor": {
+        "de": "Bleierne Feder",
+        "en": "Lead Feather",
+        "schwaebisch": "Bleierne Feder",
+        "bayrisch": "Bleiane Feda"
+      }
+    },
+    "112": {
+      "short": {
+        "de": "Ertrinken",
+        "en": "Drowning",
+        "schwaebisch": "Versaufa",
+        "bayrisch": "Dasaufa"
+      },
+      "unit": {
+        "de": [
+          "Tod",
+          "Tode"
+        ],
+        "en": [
+          "death",
+          "deaths"
+        ]
+      },
+      "honor": {
+        "de": "Goldene Schwimmflügel",
+        "en": "Golden Water Wings",
+        "schwaebisch": "Goldene Schwimmflügele",
+        "bayrisch": "Goldene Schwimmflügerl"
+      }
+    },
+    "115": {
+      "short": {
+        "de": "Feuer und Lava",
+        "en": "Fire and lava"
+      },
+      "unit": {
+        "de": [
+          "Tod",
+          "Tode"
+        ],
+        "en": [
+          "death",
+          "deaths"
+        ]
+      },
+      "honor": {
+        "de": "Angekokelte Socke",
+        "en": "Singed Sock",
+        "schwaebisch": "Agkokelte Socke",
+        "bayrisch": "Ogsengte Sockn"
+      }
+    },
+    "113": {
+      "short": {
+        "de": "Erschöpfung",
+        "en": "Fatigue",
+        "schwaebisch": "Kaputt",
+        "bayrisch": "Hinüber"
+      },
+      "unit": {
+        "de": [
+          "Tod",
+          "Tode"
+        ],
+        "en": [
+          "death",
+          "deaths"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Rettungsring",
+        "en": "Golden Life Preserver",
+        "schwaebisch": "Goldener Rettungsring",
+        "bayrisch": "Goldener Rettungsring"
+      }
+    },
+    "1518": {
+      "short": {
+        "de": "Fische",
+        "en": "Fish"
+      },
+      "unit": {
+        "de": [
+          "Fisch",
+          "Fische"
+        ],
+        "en": [
+          "fish",
+          "fish"
+        ]
+      },
+      "honor": {
+        "de": "Goldene Angel",
+        "en": "Golden Fishing Pole"
+      }
+    },
+    "319": {
+      "short": {
+        "de": "Gewonnen",
+        "en": "Won",
+        "schwaebisch": "Gwonne",
+        "bayrisch": "Gwunna"
+      },
+      "unit": {
+        "de": [
+          "Sieg",
+          "Siege"
+        ],
+        "en": [
+          "win",
+          "wins"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Fehdehandschuh",
+        "en": "Golden Gauntlet",
+        "schwaebisch": "Goldener Fehdehandschuh",
+        "bayrisch": "Goldener Fehdehandschuach"
+      }
+    },
+    "320": {
+      "short": {
+        "de": "Verloren",
+        "en": "Lost",
+        "schwaebisch": "Verlore",
+        "bayrisch": "Valorn"
+      },
+      "unit": {
+        "de": [
+          "Niederlage",
+          "Niederlagen"
+        ],
+        "en": [
+          "loss",
+          "losses"
+        ]
+      },
+      "honor": {
+        "de": "Silberner Trostpreis",
+        "en": "Silver Consolation Prize",
+        "schwaebisch": "Silberner Troschtpreis",
+        "bayrisch": "Silberner Trostpreis"
+      }
+    },
+    "346": {
+      "short": {
+        "de": "Getränke",
+        "en": "Drinks"
+      },
+      "unit": {
+        "de": [
+          "Getränk",
+          "Getränke"
+        ],
+        "en": [
+          "drink",
+          "drinks"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Bierkrug",
+        "en": "Golden Tankard",
+        "schwaebisch": "Goldener Bierkrug",
+        "bayrisch": "Goldene Maß"
+      },
+      "conversion": {
+        "per": 100,
+        "unit": {
+          "de": [
+            "Fass",
+            "Fässer"
+          ],
+          "en": [
+            "barrel",
+            "barrels"
+          ],
+          "schwaebisch": [
+            "Fass",
+            "Fässer"
+          ],
+          "bayrisch": [
+            "Fassl",
+            "Fassl"
+          ]
+        },
+        "sentence": {
+          "de": "wenn ein Fass hundert Krüge hergibt",
+          "en": "if one barrel fills a hundred tankards",
+          "schwaebisch": "wenn a Fass hundert Krüg hergibt",
+          "bayrisch": "wenn a Fassl hundert Maß hergibt"
+        }
+      }
+    },
+    "347": {
+      "short": {
+        "de": "Mahlzeiten",
+        "en": "Meals"
+      },
+      "unit": {
+        "de": [
+          "Mahlzeit",
+          "Mahlzeiten"
+        ],
+        "en": [
+          "meal",
+          "meals"
+        ]
+      },
+      "honor": {
+        "de": "Goldene Brotdose",
+        "en": "Golden Lunchbox",
+        "schwaebisch": "Goldene Vesperdose",
+        "bayrisch": "Goldene Brotzeitbox"
+      },
+      "conversion": {
+        "per": 1095,
+        "unit": {
+          "de": [
+            "Jahr",
+            "Jahre"
+          ],
+          "en": [
+            "year",
+            "years"
+          ]
+        },
+        "sentence": {
+          "de": "drei Mahlzeiten am Tag, jeden Tag",
+          "en": "three meals a day, every day",
+          "schwaebisch": "drei Mahlzeite am Tag, jeden Tag",
+          "bayrisch": "drei Brotzeitn am Dog, jeden Dog"
+        }
+      }
+    },
+    "108": {
+      "short": {
+        "de": "Kleintiere",
+        "en": "Critters"
+      },
+      "unit": {
+        "de": [
+          "Kleintier",
+          "Kleintiere"
+        ],
+        "en": [
+          "critter",
+          "critters"
+        ]
+      },
+      "honor": {
+        "de": "Schrecken der Wiesen",
+        "en": "Terror of the Meadows",
+        "schwaebisch": "Schrecke vo de Wiese",
+        "bayrisch": "Schreckn vo de Wiesn"
+      }
+    },
+    "1065": {
+      "short": {
+        "de": "Winken",
+        "en": "Wave",
+        "schwaebisch": "Winke",
+        "bayrisch": "Winkn"
+      },
+      "unit": {
+        "de": [
+          "Mal",
+          "Mal"
+        ],
+        "en": [
+          "time",
+          "times"
+        ]
+      },
+      "honor": {
+        "de": "Goldenes Taschentuch",
+        "en": "Golden Handkerchief",
+        "schwaebisch": "Goldenes Sacktuch",
+        "bayrisch": "Goldenes Schneiztiachl"
+      }
+    },
+    "1045": {
+      "short": {
+        "de": "Jubeln",
+        "en": "Cheer",
+        "schwaebisch": "Jubele",
+        "bayrisch": "Jubeln"
+      },
+      "unit": {
+        "de": [
+          "Jubel",
+          "Jubel"
+        ],
+        "en": [
+          "cheer",
+          "cheers"
+        ]
+      },
+      "honor": {
+        "de": "Goldene Tröte",
+        "en": "Golden Party Horn",
+        "schwaebisch": "Goldene Tröte",
+        "bayrisch": "Goldene Tröt'n"
+      }
+    },
+    "1066": {
+      "short": {
+        "de": "Lachen",
+        "en": "Laugh",
+        "schwaebisch": "Lache",
+        "bayrisch": "Lacha"
+      },
+      "unit": {
+        "de": [
+          "Lacher",
+          "Lacher"
+        ],
+        "en": [
+          "laugh",
+          "laughs"
+        ]
+      },
+      "honor": {
+        "de": "Goldene Lachfalte",
+        "en": "Golden Laugh Line",
+        "schwaebisch": "Goldene Lachfalt",
+        "bayrisch": "Goldene Lachfoitn"
+      }
+    },
+    "1042": {
+      "short": {
+        "de": "Umarmen",
+        "en": "Hug",
+        "schwaebisch": "Drücke",
+        "bayrisch": "Drucka"
+      },
+      "unit": {
+        "de": [
+          "Umarmung",
+          "Umarmungen"
+        ],
+        "en": [
+          "hug",
+          "hugs"
+        ]
+      },
+      "honor": {
+        "de": "Goldenes Kuschelkissen",
+        "en": "Golden Cuddle Pillow",
+        "schwaebisch": "Goldenes Kuschelkisse",
+        "bayrisch": "Goldenes Kuschlkissn"
+      }
+    },
+    "1067": {
+      "short": {
+        "de": "Kleinste Geige",
+        "en": "Smallest violin",
+        "schwaebisch": "Kloinschte Geig",
+        "bayrisch": "Kloanste Geign"
+      },
+      "unit": {
+        "de": [
+          "Ständchen",
+          "Ständchen"
+        ],
+        "en": [
+          "serenade",
+          "serenades"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Geigenbogen",
+        "en": "Golden Violin Bow"
+      }
+    },
+    "1047": {
+      "short": {
+        "de": "Oh Gott",
+        "en": "Facepalm"
+      },
+      "unit": {
+        "de": [
+          "Stoßgebet",
+          "Stoßgebete"
+        ],
+        "en": [
+          "facepalm",
+          "facepalms"
+        ]
+      },
+      "honor": {
+        "de": "Goldenes Stoßgebet",
+        "en": "Golden Facepalm"
+      }
+    },
+    "1043": {
+      "short": {
+        "de": "Gier",
+        "en": "Greed"
+      },
+      "unit": {
+        "de": [
+          "Wurf",
+          "Würfe"
+        ],
+        "en": [
+          "roll",
+          "rolls"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Würfel",
+        "en": "Golden Die"
+      }
+    },
+    "1044": {
+      "short": {
+        "de": "Bedarf",
+        "en": "Need"
+      },
+      "unit": {
+        "de": [
+          "Wurf",
+          "Würfe"
+        ],
+        "en": [
+          "roll",
+          "rolls"
+        ]
+      },
+      "honor": {
+        "de": "Silberner Würfel",
+        "en": "Silver Die"
+      }
+    },
+    "94": {
+      "short": {
+        "de": "Quests abgebrochen",
+        "en": "Quests abandoned",
+        "schwaebisch": "Quests abbroche",
+        "bayrisch": "Quests obbrocha"
+      },
+      "unit": {
+        "de": [
+          "Quest",
+          "Quests"
+        ],
+        "en": [
+          "quest",
+          "quests"
+        ]
+      },
+      "honor": {
+        "de": "Goldene Ausrede",
+        "en": "Golden Excuse",
+        "schwaebisch": "Goldene Ausred",
+        "bayrisch": "Goldene Ausred"
+      }
+    },
+    "345": {
+      "short": {
+        "de": "Heiltränke",
+        "en": "Healing potions"
+      },
+      "unit": {
+        "de": [
+          "Trank",
+          "Tränke"
+        ],
+        "en": [
+          "potion",
+          "potions"
+        ]
+      },
+      "honor": {
+        "de": "Rotes Fläschchen",
+        "en": "Little Red Vial",
+        "schwaebisch": "Rotes Fläschle",
+        "bayrisch": "Rots Flascherl"
+      }
+    },
+    "922": {
+      "short": {
+        "de": "Manatränke",
+        "en": "Mana potions"
+      },
+      "unit": {
+        "de": [
+          "Trank",
+          "Tränke"
+        ],
+        "en": [
+          "potion",
+          "potions"
+        ]
+      },
+      "honor": {
+        "de": "Blaues Fläschchen",
+        "en": "Little Blue Vial",
+        "schwaebisch": "Blaues Fläschle",
+        "bayrisch": "Blaus Flascherl"
+      }
+    },
+    "64222": {
+      "short": {
+        "de": "Rasten im Lager",
+        "en": "Rests at camp",
+        "schwaebisch": "Raschte im Lager",
+        "bayrisch": "Rastn im Lager"
+      },
+      "unit": {
+        "de": [
+          "Rast",
+          "Rasten"
+        ],
+        "en": [
+          "rest",
+          "rests"
+        ]
+      },
+      "honor": {
+        "de": "Goldenes Zelt",
+        "en": "Golden Tent"
+      }
+    },
+    "349": {
+      "short": {
+        "de": "Flugrouten",
+        "en": "Flight paths"
+      },
+      "unit": {
+        "de": [
+          "Flug",
+          "Flüge"
+        ],
+        "en": [
+          "flight",
+          "flights"
+        ]
+      },
+      "honor": {
+        "de": "Goldene Bordkarte",
+        "en": "Golden Boarding Pass",
+        "schwaebisch": "Goldene Bordkart",
+        "bayrisch": "Goldene Bordkartn"
+      }
+    },
+    "353": {
+      "short": {
+        "de": "Ruhestein",
+        "en": "Hearthstone"
+      },
+      "unit": {
+        "de": [
+          "Mal",
+          "Mal"
+        ],
+        "en": [
+          "time",
+          "times"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Ruhestein",
+        "en": "Golden Hearthstone",
+        "schwaebisch": "Goldener Ruhestoi",
+        "bayrisch": "Goldener Ruhestoa"
+      }
+    },
+    "350": {
+      "short": {
+        "de": "Magierportale",
+        "en": "Mage portals"
+      },
+      "unit": {
+        "de": [
+          "Portal",
+          "Portale"
+        ],
+        "en": [
+          "portal",
+          "portals"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Zauberhut",
+        "en": "Golden Wizard Hat",
+        "schwaebisch": "Goldener Zauberhut",
+        "bayrisch": "Goldener Zauberhuat"
+      }
+    },
+    "2277": {
+      "short": {
+        "de": "Beschwörungen",
+        "en": "Summons"
+      },
+      "unit": {
+        "de": [
+          "Beschwörung",
+          "Beschwörungen"
+        ],
+        "en": [
+          "summon",
+          "summons"
+        ]
+      },
+      "honor": {
+        "de": "Bequemster Reisegast",
+        "en": "Comfiest Passenger",
+        "schwaebisch": "Bequemschter Reisegascht",
+        "bayrisch": "Bequemster Reisegast"
+      }
+    },
+    "98": {
+      "short": {
+        "de": "Quests erledigt",
+        "en": "Quests completed",
+        "schwaebisch": "Quests erledigt",
+        "bayrisch": "Quests erledigt"
+      },
+      "unit": {
+        "de": [
+          "Quest",
+          "Quests"
+        ],
+        "en": [
+          "quest",
+          "quests"
+        ]
+      },
+      "honor": {
+        "de": "Goldenes Fleißkärtchen",
+        "en": "Gold Star",
+        "schwaebisch": "Goldenes Fleißkärtle",
+        "bayrisch": "Goldenes Fleißkartl"
+      }
+    },
+    "800": {
+      "short": "Paladin",
+      "unit": {
+        "de": [
+          "Erlösung",
+          "Erlösungen"
+        ],
+        "en": [
+          "redemption",
+          "redemptions"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Heiligenschein",
+        "en": "Golden Halo"
+      },
+      "classId": 2
+    },
+    "799": {
+      "short": {
+        "de": "Schamane",
+        "en": "Shaman"
+      },
+      "unit": {
+        "de": [
+          "Wiederbelebung",
+          "Wiederbelebungen"
+        ],
+        "en": [
+          "resurrection",
+          "resurrections"
+        ]
+      },
+      "honor": {
+        "de": "Goldene Rassel",
+        "en": "Golden Rattle"
+      },
+      "classId": 7
+    },
+    "796": {
+      "short": {
+        "de": "Priester",
+        "en": "Priest"
+      },
+      "unit": {
+        "de": [
+          "Wiederbelebung",
+          "Wiederbelebungen"
+        ],
+        "en": [
+          "resurrection",
+          "resurrections"
+        ]
+      },
+      "honor": {
+        "de": "Goldene Wärmflasche",
+        "en": "Golden Hot-Water Bottle",
+        "schwaebisch": "Goldene Wärmflasch",
+        "bayrisch": "Goldene Wärmflaschn"
+      },
+      "classId": 5
+    },
+    "801": {
+      "short": {
+        "de": "Seelenstein",
+        "en": "Soulstone"
+      },
+      "unit": {
+        "de": [
+          "Wiederbelebung",
+          "Wiederbelebungen"
+        ],
+        "en": [
+          "resurrection",
+          "resurrections"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Seelenstein",
+        "en": "Golden Soulstone"
+      },
+      "classId": 9
+    },
+    "798": {
+      "short": {
+        "de": "Druide",
+        "en": "Druid"
+      },
+      "unit": {
+        "de": [
+          "Wiedergeburt",
+          "Wiedergeburten"
+        ],
+        "en": [
+          "rebirth",
+          "rebirths"
+        ]
+      },
+      "honor": {
+        "de": "Goldenes Kleeblatt",
+        "en": "Golden Four-Leaf Clover",
+        "schwaebisch": "Goldener Glücksklee",
+        "bayrisch": "Goldana Glücksklee"
+      },
+      "classId": 11
+    },
+    "339": {
+      "short": {
+        "de": "Reittiere",
+        "en": "Mounts"
+      },
+      "unit": {
+        "de": [
+          "Reittier",
+          "Reittiere"
+        ],
+        "en": [
+          "mount",
+          "mounts"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Sattel",
+        "en": "Golden Saddle",
+        "schwaebisch": "Goldener Sattel",
+        "bayrisch": "Goldener Sattl"
+      }
+    },
+    "338": {
+      "short": {
+        "de": "Haustiere",
+        "en": "Pets"
+      },
+      "unit": {
+        "de": [
+          "Haustier",
+          "Haustiere"
+        ],
+        "en": [
+          "pet",
+          "pets"
+        ]
+      },
+      "honor": {
+        "de": "Goldenes Körbchen",
+        "en": "Golden Pet Basket",
+        "schwaebisch": "Goldenes Körble",
+        "bayrisch": "Goldenes Körberl"
+      }
+    },
+    "341": {
+      "short": {
+        "de": "Lila Teile",
+        "en": "Epics",
+        "schwaebisch": "Lila Teil",
+        "bayrisch": "Lila Doal"
+      },
+      "unit": {
+        "de": [
+          "lila Teil",
+          "lila Teile"
+        ],
+        "en": [
+          "epic item",
+          "epic items"
+        ]
+      },
+      "honor": {
+        "de": "Goldene Elster",
+        "en": "Golden Magpie"
+      }
+    },
+    "181": {
+      "short": {
+        "de": "Entzaubert",
+        "en": "Disenchanted",
+        "schwaebisch": "Entzaubert",
+        "bayrisch": "Entzaubert"
+      },
+      "unit": {
+        "de": [
+          "Gegenstand",
+          "Gegenstände"
+        ],
+        "en": [
+          "item",
+          "items"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Zauberstab",
+        "en": "Golden Runed Rod"
+      }
+    },
+    "183": {
+      "short": {
+        "de": "Materialien",
+        "en": "Materials"
+      },
+      "unit": {
+        "de": [
+          "Material",
+          "Materialien"
+        ],
+        "en": [
+          "material",
+          "materials"
+        ]
+      },
+      "honor": {
+        "de": "Goldener Staubsauger",
+        "en": "Golden Vacuum Cleaner",
+        "schwaebisch": "Goldener Staubsauger",
+        "bayrisch": "Goldener Staubsauga"
+      }
+    },
+    "344": {
+      "short": {
+        "de": "Verbände",
+        "en": "Bandages",
+        "schwaebisch": "Verbänd",
+        "bayrisch": "Verbänd"
+      },
+      "unit": {
+        "de": [
+          "Verband",
+          "Verbände"
+        ],
+        "en": [
+          "bandage",
+          "bandages"
+        ]
+      },
+      "honor": {
+        "de": "Goldenes Pflaster",
+        "en": "Golden Plaster",
+        "schwaebisch": "Goldenes Pflaschter",
+        "bayrisch": "Goldenes Pflasta"
+      },
+      "conversion": {
+        "per": 80.75,
+        "unit": {
+          "de": [
+            "Kirchturm",
+            "Kirchtürme"
+          ],
+          "en": [
+            "church spire",
+            "church spires"
+          ],
+          "schwaebisch": [
+            "Ulmer Münster",
+            "Ulmer Münster"
+          ],
+          "bayrisch": [
+            "Ulmer Münster",
+            "Ulmer Münster"
+          ]
+        },
+        "sentence": {
+          "de": "zwei Meter Mull pro Verband, gestapelt bis zur Spitze eines gut 160 Meter hohen Kirchturms",
+          "en": "two meters of gauze per bandage, stacked to the tip of a church spire over 160 meters tall",
+          "schwaebisch": "zwei Meter Mull pro Verband, aufgstapelt bis zur Turmspitz",
+          "bayrisch": "zwoa Meter Mull pro Verband, aufgstaplt bis zur Turmspitzn"
+        }
+      }
+    },
+    "812": {
+      "short": {
+        "de": "Gesundheitssteine",
+        "en": "Healthstones"
+      },
+      "unit": {
+        "de": [
+          "Stein",
+          "Steine"
+        ],
+        "en": [
+          "healthstone",
+          "healthstones"
+        ]
+      },
+      "honor": {
+        "de": "Hexenmeisters Plätzchen",
+        "en": "Warlock's Cookies",
+        "schwaebisch": "Hexenmeisters Gutsle",
+        "bayrisch": "Hexenmeisters Platzerl"
+      }
+    }
+  }
+}

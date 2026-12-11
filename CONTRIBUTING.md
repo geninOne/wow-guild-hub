@@ -58,6 +58,10 @@ npm run lint
 ```
 
 ```bash
+npm run check:english -- --all --strict
+```
+
+```bash
 npm test
 ```
 
@@ -72,10 +76,14 @@ npm run build
 ## Code style
 
 - TypeScript, React with function components, no new dependencies without a good reason.
-- Identifiers, comments and texts are mostly German; fields from the Blizzard API stay as they are.
-- Every visible text has a German and an English version (`Fassungen` from `src/sprache.ts`). Swabian and
+- Code, identifiers, comments, tests and log messages are in English; `npm run check:english` checks it. German
+  stays in visible texts (translations) and in a few stored names listed in `scripts/check-english-frozen.txt`;
+  fields from the Blizzard API stay as they are. Notes for AI coding agents: [AGENTS.md](AGENTS.md).
+- Every visible text has a German and an English version (`Translations` from `src/language.ts`). Swabian and
   Bavarian are optional.
 - No em dashes (U+2014) in texts.
+- Docs are written in English. Files with a `.de.md` twin are translations: change both in the same pull request;
+  if they differ, the English version applies.
 - No values hard-coded that differ per guild: add new settings as an environment variable with a default value
   and a comment in `.env.example`.
 - Never log secrets and never include them in error messages.

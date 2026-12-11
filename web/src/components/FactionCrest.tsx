@@ -1,13 +1,13 @@
 import { useId } from "react";
-import { useSprache } from "../lib/sprache";
+import { useLanguage } from "../lib/language";
 import { factionName } from "../lib/wow";
 import { Icon } from "./Icon";
 
 const RENDER = "https://render.worldofwarcraft.com";
 
 /**
- * Offizielle Fraktionssymbole vom Bildserver von Blizzard (wie alle anderen Spielsymbole nicht im Repo).
- * Zuerst das runde Fraktionssymbol, dann das PvP-Banner der Fraktion; lädt nichts, bleibt der farbige Wimpel.
+ * Official faction icons from Blizzard's image server (like all other game icons, not in the repo).
+ * First the round faction icon, then the faction's PvP banner; if nothing loads, the colored pennant remains.
  */
 export const FACTION_ICONS: Record<string, string[]> = {
   HORDE: [
@@ -22,17 +22,17 @@ export const FACTION_ICONS: Record<string, string[]> = {
   ],
 };
 
-/** Fahnenfarben (hell, dunkel) aus der Wappen-Palette. */
+/** Banner colors (light, dark) from the crest palette. */
 const FIELDS: Record<string, [string, string]> = {
   HORDE: ["#e0393f", "#b3202a"],
   ALLIANCE: ["#2f6ae0", "#1f4fb8"],
 };
 
-/** Farbiger Wimpel als Rückfall, wenn das Fraktionssymbol nicht lädt, und für unbekannte Fraktionen. */
+/** Colored pennant as a fallback when the faction icon does not load, and for unknown factions. */
 function Pennant({ faction, size }: { faction: string; size: number }) {
   const id = useId();
-  const { sprache } = useSprache();
-  const en = sprache === "en";
+  const { language } = useLanguage();
+  const en = language === "en";
   const [light, dark] = FIELDS[faction] ?? ["#6b6f7a", "#3a3d46"];
   const label = faction ? factionName(faction, en) : en ? "Unknown faction" : "Fraktion unbekannt";
   return (
@@ -50,9 +50,10 @@ function Pennant({ faction, size }: { faction: string; size: number }) {
   );
 }
 
-/** Fraktionssymbol von Horde oder Allianz mit Rahmen in Fraktionsfarbe; bei Ladefehler der farbige Wimpel. */
+/** Horde or Alliance faction icon with a border in the faction color; the colored pennant on a load error. */
+
 export function FactionCrest({ faction, size = 18, decorative = false }: { faction: string; size?: number; decorative?: boolean }) {
-  const { sprache } = useSprache();
+  const { language } = useLanguage();
   const sources = FACTION_ICONS[faction];
   if (decorative) {
     return (
@@ -67,7 +68,7 @@ export function FactionCrest({ faction, size = 18, decorative = false }: { facti
     <Icon
       src={src}
       fallbacks={fallbacks}
-      alt={factionName(faction, sprache === "en")}
+      alt={factionName(faction, language === "en")}
       size={size}
       tone={FIELDS[faction][1]}
       className="faction-crest faction-icon"

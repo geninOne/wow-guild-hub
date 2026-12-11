@@ -1,5 +1,8 @@
-// Schnittstellen für Module (Erweiterungen) in der Oberfläche. Ein Modul meldet sich in `index.ts` an; die Seiten des
-// Kerns zeigen dann seine Reiter, Abzeichen, Routen und Datenschutz-Abschnitte. Anleitung: docs/extensions.md.
+/**
+ * Deprecated 2.x interface for interface modules (`OberflaechenErweiterung`), so modules written for 2.x keep working
+ * unchanged. Modules registered in `./index.ts` with this shape are converted by `web/src/extensions/legacy.tsx`.
+ * Removed in the major version after 3.0.0. New modules use `UiExtension` from `web/src/extensions/types.ts`.
+ */
 import type { ComponentType } from "react";
 import type { CharacterView } from "../../../src/api/types";
 import type { Fassungen } from "../lib/sprache";

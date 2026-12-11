@@ -1,108 +1,119 @@
-import data from "../config/instanz-bilder.json";
+import data from "../config/instance-images.json";
 import dungeons from "../config/dungeons.json";
-import zusatz from "../config/zusatz-dungeons.json";
+import extraDungeons from "../config/extra-dungeons.json";
 
-/** Gepflegter Levelbereich und Bossliste je Instanz (`config/dungeons.json`). */
+/** Maintained level range and boss list per instance (`config/dungeons.json`). */
 export interface DungeonInfo {
-  stufe: [number, number] | null;
-  bosse: string[];
+  levels: [number, number] | null;
+  bosses: string[];
   /**
-   * Weitere Einträge der Boss-Kill-Statistik, die den Abschluss anzeigen, wenn die Statistik Instanz oder Endboss
-   * anders nennt als Erfolg und Bossliste (etwa "Siege über Erzmagier Arugal (Burg Schattenfang)").
+   * Additional entries of the boss kill statistic that indicate completion when the statistic names the instance
+   * or final boss differently than the achievement and boss list, e.g. a boss listed with an extra title.
    */
-  statistik: { instanz: string; endboss: string }[];
-  /** Der Endboss steht nicht in der Boss-Kill-Statistik: kein Abschluss je Charakter nachweisbar. */
-  ohneStatistik: boolean;
+  statisticEntries: { instance: string; finalBoss: string }[];
+  /** The final boss is not in the boss kill statistic: completion cannot be proven per character. */
+  withoutStatistic: boolean;
 }
 
-/** Liest einen Eintrag aus `config/dungeons.json`; ungültige Stufen werden zu null, fehlende Bosse zu []. */
-export function toDungeonInfo(raw: { stufe?: unknown; bosse?: unknown; statistik?: unknown; ohneStatistik?: unknown }): DungeonInfo {
-  const stufe = raw.stufe;
-  const valid = Array.isArray(stufe) && stufe.length === 2 && stufe.every((n) => typeof n === "number");
-  const bosse = Array.isArray(raw.bosse) ? raw.bosse.filter((b): b is string => typeof b === "string") : [];
-  const statistik = (Array.isArray(raw.statistik) ? raw.statistik : []).flatMap((e: { instanz?: unknown; endboss?: unknown }) =>
-    typeof e?.instanz === "string" && typeof e.endboss === "string" ? [{ instanz: e.instanz, endboss: e.endboss }] : [],
+/** Reads an entry from `config/dungeons.json`; invalid level ranges become null, missing bosses become []. */
+export function toDungeonInfo(raw: {
+  levels?: unknown;
+  bosses?: unknown;
+  statisticEntries?: unknown;
+  withoutStatistic?: unknown;
+}): DungeonInfo {
+  const levels = raw.levels;
+  const valid = Array.isArray(levels) && levels.length === 2 && levels.every((n) => typeof n === "number");
+  const bosses = Array.isArray(raw.bosses) ? raw.bosses.filter((b): b is string => typeof b === "string") : [];
+  const entries = (Array.isArray(raw.statisticEntries) ? raw.statisticEntries : []).flatMap(
+    (e: { instance?: unknown; finalBoss?: unknown }) =>
+      typeof e?.instance === "string" && typeof e.finalBoss === "string" ? [{ instance: e.instance, finalBoss: e.finalBoss }] : [],
   );
-  return { stufe: valid ? [stufe[0], stufe[1]] : null, bosse, statistik, ohneStatistik: raw.ohneStatistik === true };
+  return {
+    levels: valid ? [levels[0], levels[1]] : null,
+    bosses,
+    statisticEntries: entries,
+    withoutStatistic: raw.withoutStatistic === true,
+  };
 }
 
 export const DUNGEON_INFO: Record<string, DungeonInfo> = Object.fromEntries(
-  Object.entries(dungeons.instanzen as Record<string, Parameters<typeof toDungeonInfo>[0]>).map(([name, raw]) => [
+  Object.entries(dungeons.instances as Record<string, Parameters<typeof toDungeonInfo>[0]>).map(([name, raw]) => [
     name,
     toDungeonInfo(raw),
   ]),
 );
 
 /**
- * Dungeon außerhalb der Dungeonerforscher-Kriterien (`config/zusatz-dungeons.json`): einer, der in keinem Erfolg steht,
- * oder eine Hälfte eines Kriteriums für Gegenstücke beider Fraktionen. Der Abschluss kommt aus der Boss-Kill-Statistik
- * "Siege über ENDBOSS (INSTANZ)".
+ * Dungeon outside the dungeon explorer achievement criteria (`config/extra-dungeons.json`): one that is in no
+ * achievement, or one half of a criterion shared by counterparts of both factions. Completion comes from the boss kill
+ * statistic `Siege über FINAL_BOSS (INSTANCE)`.
  */
 export interface ExtraDungeon {
   name: string;
-  /** Erfolgsstufe, in die er einsortiert wird ("Novize", "Erfahren", "Meister"). */
+  /** Achievement tier it is sorted into (`Novize`, `Erfahren`, `Meister`). */
   tier: string;
   info: DungeonInfo;
   source: { instance: string; finalBoss: string };
   image: number | string | null;
   /**
-   * Fraktion ("HORDE", "ALLIANCE"), für die der Dungeon zählt, sonst null. Blizzard spiegelt die Statistik von
-   * Gegenstücken auf die andere Fraktion; Siege von Charakteren der anderen Fraktion zählen deshalb nicht.
+   * Faction ("HORDE", "ALLIANCE") for which the dungeon counts, otherwise null. Blizzard mirrors the statistic of
+   * counterparts onto the other faction, so kills by characters of the other faction do not count.
    */
   faction: string | null;
-  /** Erfolgskriterien (Bezeichnung), die dieser Eintrag ersetzt; erledigt zählt dann für Charaktere der Fraktion. */
+  /** Achievement criteria (by name) this entry replaces; completion then counts for characters of the faction. */
   replaces: string[];
 }
 
 /**
- * Liest einen Eintrag aus `config/zusatz-dungeons.json`; unvollständige Einträge werden zu null. Fehlen Stufe und
- * Bosse, gelten die aus `config/dungeons.json` (`known`).
+ * Reads an entry from `config/extra-dungeons.json`; incomplete entries become null. If level range and bosses are
+ * missing, those from `config/dungeons.json` (`known`) apply.
  */
 export function toExtraDungeon(raw: Record<string, unknown>, known: Record<string, DungeonInfo> = {}): ExtraDungeon | null {
-  const quelle = (raw.quelle ?? {}) as { instanz?: unknown; endboss?: unknown };
-  const { name, rang, bild, fraktion, ersetzt } = raw;
-  if (typeof name !== "string" || typeof rang !== "string") return null;
-  if (typeof quelle.instanz !== "string" || typeof quelle.endboss !== "string") return null;
+  const source = (raw.source ?? {}) as { instance?: unknown; finalBoss?: unknown };
+  const { name, tier, image, faction, replaces } = raw;
+  if (typeof name !== "string" || typeof tier !== "string") return null;
+  if (typeof source.instance !== "string" || typeof source.finalBoss !== "string") return null;
   const own = toDungeonInfo(raw);
   const fallback = known[name];
   return {
     name,
-    tier: rang,
+    tier,
     info: {
-      stufe: own.stufe ?? fallback?.stufe ?? null,
-      bosse: own.bosse.length > 0 ? own.bosse : (fallback?.bosse ?? []),
-      statistik: own.statistik.length > 0 ? own.statistik : (fallback?.statistik ?? []),
-      // Zusatz-Dungeons haben mit `quelle` immer einen Eintrag in der Statistik.
-      ohneStatistik: false,
+      levels: own.levels ?? fallback?.levels ?? null,
+      bosses: own.bosses.length > 0 ? own.bosses : (fallback?.bosses ?? []),
+      statisticEntries: own.statisticEntries.length > 0 ? own.statisticEntries : (fallback?.statisticEntries ?? []),
+      // Extra dungeons always have an entry in the statistic via `source`.
+      withoutStatistic: false,
     },
-    source: { instance: quelle.instanz, finalBoss: quelle.endboss },
-    image: typeof bild === "number" || typeof bild === "string" ? bild : null,
-    faction: typeof fraktion === "string" ? fraktion : null,
-    replaces: Array.isArray(ersetzt) ? ersetzt.filter((e): e is string => typeof e === "string") : [],
+    source: { instance: source.instance, finalBoss: source.finalBoss },
+    image: typeof image === "number" || typeof image === "string" ? image : null,
+    faction: typeof faction === "string" ? faction : null,
+    replaces: Array.isArray(replaces) ? replaces.filter((e): e is string => typeof e === "string") : [],
   };
 }
 
-export const EXTRA_DUNGEONS: ExtraDungeon[] = (zusatz.dungeons as Record<string, unknown>[])
+export const EXTRA_DUNGEONS: ExtraDungeon[] = (extraDungeons.dungeons as Record<string, unknown>[])
   .map((raw) => toExtraDungeon(raw, DUNGEON_INFO))
   .filter((d): d is ExtraDungeon => d !== null);
 
 /**
- * Deutscher Instanzname zu Retail-`journal-instance`-ID (Kachelbild über die API) oder direkt zu einer
- * Bild-Adresse, gepflegt in `config/instanz-bilder.json`, dazu die Bilder der Zusatz-Dungeons.
+ * German instance name to retail `journal-instance` ID (tile image via the API) or directly to an image URL,
+ * maintained in `config/instance-images.json`, plus the images of the extra dungeons.
  */
 export const INSTANCE_IMAGES: Record<string, number | string> = {
-  ...data.instanzen,
+  ...data.instances,
   ...Object.fromEntries(EXTRA_DUNGEONS.flatMap((d) => (d.image === null ? [] : [[d.name, d.image]]))),
 };
 
-/** Nur die IDs, deren Bild der statische Lauf über die API holt. */
+/** Only the IDs whose image the static run fetches via the API. */
 export const INSTANCE_IMAGE_IDS: number[] = [
   ...new Set(Object.values(INSTANCE_IMAGES).filter((v): v is number => typeof v === "number")),
 ];
 
 /**
- * Vergleichsform für Instanz- und Bossnamen: klein, ohne führenden Artikel. Die Statistik beugt Namen ("Siege über
- * Mutanus den Verschlinger"), deshalb gilt "den" wie "der".
+ * Comparison form for instance and boss names: lowercase, without a leading German article. The statistic inflects
+ * names (accusative after `Siege über`), so `den` is treated like `der`.
  */
 export function normName(name: string): string {
   return name.trim().toLowerCase().replace(/^(die|der|das|den) /, "").replace(/ den /g, " der ");
