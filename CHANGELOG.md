@@ -8,6 +8,13 @@ This file is maintained by [release-please](https://github.com/googleapis/releas
 [Conventional Commits](https://www.conventionalcommits.org/) on `main`. Please do not edit it by hand; see
 [CONTRIBUTING.md](CONTRIBUTING.md#commits-and-versions).
 
+## [3.1.3](https://github.com/geninOne/wow-guild-hub/compare/v3.1.2...v3.1.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** Bump @netlify/functions from 6.1.2 to 7.0.0 ([#42](https://github.com/geninOne/wow-guild-hub/issues/42)) ([e43f070](https://github.com/geninOne/wow-guild-hub/commit/e43f070d63a217af4f9a0b230afc0aec1f7eb2ba))
+
 ## [3.1.2](https://github.com/geninOne/wow-guild-hub/compare/v3.1.1...v3.1.2) (2026-12-11)
 
 
